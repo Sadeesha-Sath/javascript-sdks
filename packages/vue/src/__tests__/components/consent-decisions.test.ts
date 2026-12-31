@@ -76,7 +76,7 @@ describe('AuthOptionFactory consent decisions', () => {
 
   it('carries the modified values of an approved authorization detail', () => {
     const submitted: Record<string, string> = submit('PRIMARY', {
-      [`consent_${PURPOSE_ID}_d-1`]: 'true',
+      [APPROVED_KEY]: 'true',
       [MODIFIED_KEY]: '20',
     });
     const decisions: ConsentDecisions = JSON.parse(submitted['consent_decisions']) as ConsentDecisions;

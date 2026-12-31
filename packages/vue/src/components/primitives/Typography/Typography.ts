@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {withVendorCSSClassPrefix} from '@thunderid/browser';
-import {type Component, type SetupContext, type VNode, defineComponent, h, type PropType} from 'vue';
+import {type Component, type SetupContext, type StyleValue, type VNode, defineComponent, h, type PropType} from 'vue';
 
 type TypographyProps = Readonly<{
   color:
@@ -81,10 +81,8 @@ const Typography: Component = defineComponent({
         textSecondary: 'var(--thunderid-color-text-secondary)',
         warning: 'var(--thunderid-color-warning-main)',
       };
-      const style: Record<string, unknown> = {
-        ...(attrs.style as Record<string, unknown> | undefined),
-        ...(props.color ? {color: colorVar[props.color]} : {}),
-      };
+      // Vue merges the entries itself, as the style may be a string, an object or an array.
+      const style: StyleValue = [attrs.style, props.color ? {color: colorVar[props.color]} : undefined];
 
       return h(
         tag,

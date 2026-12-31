@@ -12,9 +12,9 @@ describe('OtpField (vue)', () => {
     });
 
     expect(wrapper.find('[aria-hidden="true"]').text()).toBe('-');
-    await wrapper.find('input').trigger('paste', {
-      clipboardData: {getData: () => 'abcd-efgh'},
-    });
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text', 'abcd-efgh');
+    await wrapper.find('input').trigger('paste', {clipboardData});
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['ABCDEFGH']]);
     wrapper.unmount();
